@@ -211,6 +211,13 @@ export class AgentDetailsPage extends BasePage {
     }
 
     /**
+     * Get agent instructions text
+     */
+    async getAgentInstructions(): Promise<string> {
+        return await this.getText(this.agentInstructions);
+    }
+
+    /**
      * Assert delete modal is visible
      */
     async assertDeleteModalVisible() {

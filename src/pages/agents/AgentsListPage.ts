@@ -41,7 +41,7 @@ export class AgentsListPage extends BasePage {
     constructor(page: Page) {
         super(page, '/agents');
 
-        // Create button (Quick Action в контексте Agents)
+        // Create button (Quick Action in Agents context)
         this.createAgentButton = page.getByRole('button', {
             name: /\+.*agent|create.*agent|new.*agent/i
         });
@@ -130,7 +130,7 @@ export class AgentsListPage extends BasePage {
      */
     async clickAgentCard(agentName: string) {
         await allure.step(`Click on agent: ${agentName}`, async () => {
-            // Ищем карточку, содержащую имя агента
+            // Find card containing agent name
             const agentCard = this.page.locator(`[data-testid="agent-card"]:has-text("${agentName}"), .agent-card:has-text("${agentName}")`).first();
             await agentCard.click();
             await this.page.waitForURL(/.*\/agents\/[a-zA-Z0-9-]+$/);

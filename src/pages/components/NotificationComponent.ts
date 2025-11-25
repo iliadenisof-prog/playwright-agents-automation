@@ -66,6 +66,22 @@ export class NotificationComponent {
     }
 
     /**
+     * Wait for success message notification
+     * @param timeout - Max wait time in ms
+     */
+    async waitForSuccessMessage(timeout: number = 5000) {
+        await this.waitForNotification('success', timeout);
+    }
+
+    /**
+     * Wait for error message notification
+     * @param timeout - Max wait time in ms
+     */
+    async waitForErrorMessage(timeout: number = 5000) {
+        await this.waitForNotification('error', timeout);
+    }
+
+    /**
      * Close notification toast
      */
     async closeNotification() {

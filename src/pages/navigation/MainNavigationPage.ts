@@ -29,7 +29,7 @@ export class MainNavigationPage extends BasePage {
     constructor(page: Page) {
         super(page);
 
-        // Discover Menu - боковое меню
+        // Discover Menu - sidebar menu
         this.chatMenuItem = page.getByRole('link', { name: /^chat$/i });
         this.promptsMenuItem = page.getByRole('link', { name: /^prompts$/i });
         this.datasourcesMenuItem = page.getByRole('link', { name: /^datasources$/i });

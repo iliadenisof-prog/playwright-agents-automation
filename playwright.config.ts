@@ -73,24 +73,26 @@ export default defineConfig({
 
     /* Configure projects for major browsers */
     projects: [
-        /* Setup project - runs authentication */
+        // SETUP PROJECT: Runs first, once before all other projects
+        // Purpose: Authentication and storage state persistence
         {
             name: 'setup',
-            testMatch: /.*\.setup\.ts/,
+            testMatch: /.*\.setup\.ts$/, // Only *.setup.ts files
         },
 
-        /* Chromium */
+        // CHROMIUM: Desktop Chrome
         {
             name: 'chromium',
             use: {
                 ...devices['Desktop Chrome'],
-                // Use authenticated state from setup
+                // Load saved authentication state
                 storageState: 'playwright/.auth/user.json',
             },
+            // Dependency: run setup first
             dependencies: ['setup'],
         },
 
-        /* Firefox */
+        // FIREFOX: Desktop Firefox
         {
             name: 'firefox',
             use: {
@@ -100,35 +102,14 @@ export default defineConfig({
             dependencies: ['setup'],
         },
 
-        /* WebKit */
+        // WEBKIT: Desktop Safari
         {
             name: 'webkit',
             use: {
-                ...devices['Desktop Safari'],
+                ...devices['Desktop WebKit'],
                 storageState: 'playwright/.auth/user.json',
             },
             dependencies: ['setup'],
         },
-
-        /* Mobile viewports */
-        // {
-        //   name: 'Mobile Chrome',
-        //   use: {
-        //     ...devices['Pixel 5'],
-        //     storageState: 'playwright/.auth/user.json',
-        //   },
-        //   dependencies: ['setup'],
-        // },
     ],
-
-    /* Folder for test artifacts */
-    outputDir: 'test-results/',
-
-    /* Run your local dev server before starting the tests */
-    // webServer: {
-    //   command: 'npm run start',
-    //   url: 'http://localhost:3000',
-    //   reuseExistingServer: !process.env.CI,
-    //   timeout: 120 * 1000,
-    // },
 });
